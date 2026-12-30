@@ -264,15 +264,39 @@ async function syncLocalFonts({ quiet = false, onProgress = null } = {}) {
   const fontDataList = await queryLocalFonts();
   const skip = /Apple Color Emoji|Segoe UI Emoji|GB18030 Bitmap|^LastResort$|Apple Symbols|Segoe UI Symbol/i;
   const cachedLocal = new Map(state.fonts.filter((e) => e.source === 'local').map((e) => [e.key, e]));
+  // FontData 只有 family / style / postscriptName / fullName（没有 subfamily）；
+  // 建立唯一 PostScript 名与可变字体命名实例索引，让缓存真正命中，避免每次全量重解析
+  const psCount = new Map();
+  for (const entry of cachedLocal.values()) {
+    const ps = entry.font?.postscriptName;
+    if (ps) psCount.set(ps, (psCount.get(ps) || 0) + 1);
+  }
+  const byPS = new Map();
+  const instanceIndex = new Map();
+  for (const entry of cachedLocal.values()) {
+    const ps = entry.font?.postscriptName;
+    if (ps && psCount.get(ps) === 1) byPS.set(ps, entry);
+    const aliases = [
+      ...(entry.font?.aliases || []),
+      ...(entry.font?.variableInstances || []).map((inst) => inst.postscriptName || inst.name),
+    ];
+    for (const ips of aliases) {
+      if (ips && !instanceIndex.has(ips)) instanceIndex.set(ips, entry);
+    }
+  }
+  const fdGuess = (fd) => `local:${fd.postscriptName}|${fd.family}|${fd.style || fd.subfamily || 'Regular'}`;
   const seen = new Set();
   const toParse = [];
   const toFixFace = [];
+  let scanned = 0;
+  let cacheHits = 0;
   for (const fd of fontDataList) {
     if (skip.test(fd.family) || skip.test(fd.postscriptName || '')) continue;
-    const guess = `local:${fd.postscriptName}|${fd.family}|${fd.subfamily}`;
-    const hit = cachedLocal.get(guess);
+    scanned++;
+    const hit = cachedLocal.get(fdGuess(fd)) || byPS.get(fd.postscriptName) || instanceIndex.get(fd.postscriptName);
     if (hit) {
       seen.add(hit.key);
+      cacheHits++;
       if (!(await hit.facePromise)) toFixFace.push(fd);
       continue;
     }
@@ -282,6 +306,7 @@ async function syncLocalFonts({ quiet = false, onProgress = null } = {}) {
   let processed = 0;
   let added = 0;
   let failed = 0;
+  let merged = 0;
   const metaBatch = [];
   const batch = [];
   const flush = async () => {
@@ -299,10 +324,21 @@ async function syncLocalFonts({ quiet = false, onProgress = null } = {}) {
   for (const fd of toParse) {
     try {
       const buffer = await fd.blob().then((b) => b.arrayBuffer());
-      const guess = `local:${fd.postscriptName}|${fd.family}|${fd.subfamily}`;
+      const guess = fdGuess(fd);
       if (cachedLocal.has(guess)) { seen.add(guess); continue; }
       const entry = await loadFontBuffer(buffer, 'local');
-      if (state.keyToEntry.has(entry.key)) { seen.add(entry.key); continue; }
+      if (state.keyToEntry.has(entry.key)) {
+        seen.add(entry.key);
+        merged++;
+        const existing = state.keyToEntry.get(entry.key);
+        const aliases = existing.font.aliases || (existing.font.aliases = []);
+        const ps = fd.postscriptName;
+        if (ps && !aliases.includes(ps)) {
+          aliases.push(ps);
+          metaBatch.push(cacheRecord(existing));
+        }
+        continue;
+      }
       state.fonts.push(entry);
       state.keyToEntry.set(entry.key, entry);
       seen.add(entry.key);
@@ -318,8 +354,7 @@ async function syncLocalFonts({ quiet = false, onProgress = null } = {}) {
   for (const fd of toFixFace) {
     try {
       const buffer = await fd.blob().then((b) => b.arrayBuffer());
-      const guess = `local:${fd.postscriptName}|${fd.family}|${fd.subfamily}`;
-      const entry = cachedLocal.get(guess);
+      const entry = cachedLocal.get(fdGuess(fd)) || byPS.get(fd.postscriptName) || instanceIndex.get(fd.postscriptName);
       if (entry) {
         const ok = await registerFontFace(entry.alias, buffer, entry.font.postscriptName, entry.font.fullName);
         if (ok) entry.facePromise = Promise.resolve(true);
@@ -348,7 +383,15 @@ async function syncLocalFonts({ quiet = false, onProgress = null } = {}) {
     renderAll();
   }
   renderCacheInfo();
-  return { added, removed: removedKeys.length, failed };
+  return {
+    added,
+    removed: removedKeys.length,
+    failed,
+    scanned,
+    cacheHits,
+    merged,
+    localCount: state.fonts.filter((e) => e.source === 'local').length,
+  };
 }
 
 async function scanLocalFonts() {
@@ -357,11 +400,19 @@ async function scanLocalFonts() {
   btn.disabled = true;
   btn.textContent = '正在读取…';
   try {
-    const { added, removed, failed, unsupported } = await syncLocalFonts({
-      onProgress: (p, t) => { btn.textContent = t ? `正在解析… ${p}/${t}` : '正在读取…'; },
+    const { added, removed, failed, scanned, localCount, unsupported } = await syncLocalFonts({
+      onProgress: (p, t) => { btn.textContent = t ? `正在解析字面… ${p}/${t}` : '正在读取…'; },
     });
     if (!unsupported) {
-      toast(`已读取本机字体，新增 ${added} 款${removed ? `，移除 ${removed} 款` : ''}${failed ? `（${failed} 个失败）` : ''}`);
+      const mergedCount = Math.max(0, scanned - localCount - failed);
+      const parts = [`已读取 ${scanned} 个本机字面`];
+      if (localCount !== scanned) {
+        parts.push(`载入 ${localCount} 款字体${mergedCount ? `（合并 ${mergedCount} 个可变字重实例）` : ''}`);
+      }
+      if (added) parts.push(`新增 ${added} 款`);
+      if (removed) parts.push(`移除 ${removed} 款`);
+      if (failed) parts.push(`${failed} 个解析失败`);
+      toast(parts.join('，'));
     }
   } catch (err) {
     let permState = 'unknown';

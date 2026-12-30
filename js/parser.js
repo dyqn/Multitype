@@ -704,7 +704,7 @@ const META_FIELDS = [
   'cmapRanges', 'sfntVersion', 'family', 'subfamily', 'fullName', 'postscriptName',
   'designer', 'licenseText', 'versionName', 'vendor', 'unitsPerEm', 'numGlyphs',
   'isFixedPitch', 'italicAngle', 'weightClass', 'variableAxes', 'variableInstances',
-  'features', 'featureSamples', 'cmapFormat',
+  'aliases', 'features', 'featureSamples', 'cmapFormat',
 ];
 
 export function serializeFontMeta(font) {
