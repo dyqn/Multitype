@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多元字体查看器・Multitype - 本地字体预览、缺字检测与字体对比工具</title>
+  <meta name="description" content="Multitype 是免费的在线中文字体工作台：在浏览器本机读取已安装字体或打开 TTF / OTF / TTC 文件，支持实时试字、缺字检测、GB 2312 / GBK / GB 18030 字表覆盖统计、OpenType 特性查看、设计海报与场景样张、多字体并排对比。全部解析在本机完成，字体文件不上传。">
+  <meta name="keywords" content="中文字体查看器,本地字体预览,缺字检测,字体对比,字符集覆盖,GB2312,GBK,GB18030,OpenType,字体样张,设计海报,TTF,OTF,TTC,Multitype">
+  <meta name="author" content="dyqn">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <meta name="theme-color" content="#f4f4f4">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://font.dyqn.com/">
+
+  <!-- Favicon & Apple Touch Icon -->
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Multitype">
+
+  <!-- Open Graph · Facebook / 微信 / QQ 分享卡片 -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="多元字体查看器・Multitype">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:url" content="https://font.dyqn.com/">
+  <meta property="og:title" content="多元字体查看器・Multitype - 本地字体预览、缺字检测与字体对比工具">
+  <meta property="og:description" content="免费在线中文字体工作台：本机字体预览、缺字高亮、字表覆盖统计、OpenType 特性、设计海报与场景样张、多字体并排对比。本机解析，文件不上传。">
+  <meta property="og:image" content="https://font.dyqn.com/og-image.png">
+  <meta property="og:image:secure_url" content="https://font.dyqn.com/og-image.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="多元字体查看器・Multitype：本地字体预览、缺字检测与字体对比工具">
+
+  <!-- Twitter / X 分享卡片 -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="多元字体查看器・Multitype - 本地字体预览、缺字检测与字体对比工具">
+  <meta name="twitter:description" content="免费在线中文字体工作台：本机字体预览、缺字高亮、字表覆盖统计、OpenType 特性、设计海报与场景样张、多字体并排对比。本机解析，文件不上传。">
+  <meta name="twitter:image" content="https://font.dyqn.com/og-image.png">
+  <meta name="twitter:image:alt" content="多元字体查看器・Multitype：本地字体预览、缺字检测与字体对比工具">
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "@id": "https://font.dyqn.com/#webapp",
+        "name": "多元字体查看器・Multitype",
+        "alternateName": "Multitype",
+        "url": "https://font.dyqn.com/",
+        "description": "免费的在线中文字体工作台：在浏览器本机读取已安装字体或打开 TTF / OTF / TTC 文件，实时试字、缺字检测、字表覆盖统计、OpenType 特性查看、设计海报与场景样张、多字体并排对比，全部解析在本机完成，字体文件不上传。",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web browser",
+        "browserRequirements": "桌面版 Chrome / Edge；本机字体枚举需 HTTPS 与 Local Font Access API 授权",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CNY" },
+        "inLanguage": "zh-CN",
+        "image": "https://font.dyqn.com/og-image.png",
+        "logo": "https://font.dyqn.com/logo.svg",
+        "featureList": [
+          "读取本机已安装字体与打开 TTF / OTF / TTC / OTC 文件",
+          "自定义文案试字与缺字高亮检测",
+          "GB 2312 / GBK / GB 18030 等 38 组字表覆盖率统计",
+          "OpenType 特性、GSUB / GPOS 与可变字体轴查看",
+          "设计海报、场景样张与纯文字样张预览",
+          "最多 4 款字体并排 / 叠加对比",
+          "收藏、自定义分组、最近看过与本机缓存"
+        ],
+        "publisher": { "@id": "https://dyqn.com/#organization" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://font.dyqn.com/#website",
+        "url": "https://font.dyqn.com/",
+        "name": "多元字体查看器・Multitype",
+        "inLanguage": "zh-CN",
+        "publisher": { "@id": "https://dyqn.com/#organization" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://dyqn.com/#organization",
+        "name": "dyqn",
+        "url": "https://dyqn.com/"
+      }
+    ]
+  }
+  </script>
+  <link rel="stylesheet" href="./css/app.css?v=1">
+</head>
+<body>
+  <div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <img class="brand-mark" src="./logo.svg" alt="" width="34" height="34">
+      <div class="brand-text">
+        <strong>Multitype</strong>
+        <small>多元字体查看器</small>
+      </div>
+    </div>
+
+    <div class="top-actions">
+      <button type="button" id="btn-local-fonts" class="btn btn-primary" title="通过 Local Font Access API 读取本机已安装字体">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4h11A1.5 1.5 0 0 1 17 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 3 14.5v-9Zm2.5.5v8h9V6h-9Zm1.5 2h6M7 11h4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+        读取本机字体
+      </button>
+      <button type="button" id="btn-open-file" class="btn" title="打开 TTF / OTF / TTC 字体文件（也可直接拖入页面）">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 13V4m0 0L6.5 7.5M10 4l3.5 3.5M4 13.5v2A1.5 1.5 0 0 0 5.5 17h9a1.5 1.5 0 0 0 1.5-1.5v-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        打开字体文件
+      </button>
+      <input type="file" id="file-input" accept=".ttf,.otf,.ttc,.otc" multiple hidden>
+      <button type="button" id="btn-compare" class="btn" title="最多并排对比 4 款字体">
+        对比 <span id="compare-count" class="badge">0</span>
+      </button>
+      <button type="button" id="btn-theme" class="btn btn-icon" aria-label="切换界面深浅色" title="切换界面深浅色">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.5 6.5 0 1 0 8.4 8.4Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="workspace">
+    <aside class="sidebar" id="sidebar" aria-label="筛选条件">
+      <div class="side-scroll">
+      <div class="side-block">
+        <div class="side-title">菜单</div>
+        <nav id="side-menu" class="side-menu" aria-label="字体视图">
+          <button type="button" class="menu-item active" data-nav="all">
+            <svg class="menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 15.5h11M7 13l3-8.5L13 13M8.1 10.3h3.8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            全部字体<span id="menu-all-count" class="menu-count"></span>
+          </button>
+          <button type="button" class="menu-item" data-nav="favorites">
+            <svg class="menu-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="m10 2.8 2.2 4.5 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.5 5-.7L10 2.8Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            我的收藏<span id="menu-fav-count" class="menu-count"></span>
+          </button>
+          <button type="button" class="menu-item" data-nav="recent">
+            <svg class="menu-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M10 6.2V10l2.5 1.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            最近看过<span id="menu-recent-count" class="menu-count"></span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">中文风格</div>
+        <div id="filter-style" class="chip-group"><button type="button" class="chip active" data-style="">全部</button><button type="button" class="chip" data-style="sans">黑体</button><button type="button" class="chip" data-style="serif">宋体</button><button type="button" class="chip" data-style="kai">楷体</button><button type="button" class="chip" data-style="fangsong">仿宋</button><button type="button" class="chip" data-style="rounded">圆体</button><button type="button" class="chip" data-style="calligraphy">书法体</button><button type="button" class="chip" data-style="display">标题体</button><button type="button" class="chip" data-style="pixel">像素体</button><button type="button" class="chip" data-style="other">其他</button></div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">书写系统</div>
+        <div id="filter-script" class="chip-group"><button type="button" class="chip active" data-script="">全部</button><button type="button" class="chip" data-script="sc">简体中文</button><button type="button" class="chip" data-script="tc">繁体中文</button><button type="button" class="chip" data-script="ja">日文</button><button type="button" class="chip" data-script="ko">韩文</button><button type="button" class="chip" data-script="latin">西文</button></div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">字体特征</div>
+        <div id="filter-feature" class="chip-group"><button type="button" class="chip" data-feature="variable">可变字体</button><button type="button" class="chip" data-feature="multiStyle">多样式</button><button type="button" class="chip" data-feature="monospace">等宽</button><button type="button" class="chip" data-feature="openSource">开源</button><button type="button" class="chip" data-feature="largeCharset">大字符集（≥ 2 万字）</button></div>
+      </div>
+
+      <div class="side-block">
+        <div class="side-title">收藏与分组</div>
+        <div id="filter-favorites" class="chip-group"><button type="button" class="chip" data-fav="1">只看收藏</button></div>
+        <div class="group-manage">
+          <input type="text" id="new-group-name" placeholder="新建分组名称" maxlength="20" aria-label="新建分组名称">
+          <button type="button" id="btn-add-group" class="btn btn-sm">添加</button>
+        </div>
+        <div id="filter-groups" class="chip-group"></div>
+      </div>
+
+      <div class="side-block side-foot">
+        <button type="button" id="btn-reset-filters" class="link-btn">重置全部筛选</button>
+      </div>
+      </div>
+
+      <div class="side-source">
+        <div class="side-title">字体来源</div>
+        <div id="source-info" class="source-info">
+          <p>尚未载入字体。</p>
+          <p class="muted">点击上方「读取本机字体」，或直接把 <code>.ttf / .otf</code> 拖进页面。</p>
+          <p class="privacy-note">所有解析均在本机完成，字体文件不会上传。</p>
+        </div>
+        <div class="cache-tools">
+          <span id="cache-info" class="cache-info">暂无缓存</span>
+          <div class="cache-actions">
+            <button type="button" id="btn-rescan" class="link-btn" title="重新扫描本机字体并刷新缓存">重新扫描</button>
+            <button type="button" id="btn-clear-cache" class="link-btn" title="清除本机缓存（不影响收藏与分组）">清除缓存</button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <section class="toolbar" aria-label="搜索与视图">
+        <div class="search-wrap">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m12.9 12.9 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <input type="search" id="search" placeholder="搜索字体名、子家族、PostScript 名…  按 / 聚焦" autocomplete="off" aria-label="搜索字体">
+        </div>
+        <select id="sort" aria-label="排序方式">
+          <option value="name">按名称</option>
+          <option value="chars">按字符数</option>
+          <option value="style">按风格</option>
+          <option value="added">按载入顺序</option>
+        </select>
+        <div class="segmented" role="group" aria-label="视图模式">
+          <button type="button" data-view="list" class="active" title="列表视图">列表</button>
+          <button type="button" data-view="grid" title="网格视图">网格</button>
+          <button type="button" data-view="vertical" title="竖排视图">竖排</button>
+        </div>
+      </section>
+
+      <section class="specimen-bar" aria-label="试字设置">
+        <div class="specimen-input-row">
+          <textarea id="sample-text" rows="2" maxlength="500" aria-label="自定义试字文案" spellcheck="false">字谈字畅，见字如面。
+The quick brown fox jumps over the lazy dog. 0123456789</textarea>
+          <div class="specimen-side">
+            <div class="preset-label">预置文案</div>
+            <div id="preset-row" class="preset-row"><button type="button" class="preset-btn" data-preset="default">默认</button><button type="button" class="preset-btn" data-preset="lanting">兰亭序</button><button type="button" class="preset-btn" data-preset="tang">唐诗</button><button type="button" class="preset-btn" data-preset="hant">繁体</button><button type="button" class="preset-btn" data-preset="radicals">偏旁部首</button><button type="button" class="preset-btn" data-preset="strokes">基本笔画</button><button type="button" class="preset-btn" data-preset="punct">标点</button><button type="button" class="preset-btn" data-preset="numbers">数字</button><button type="button" class="preset-btn" data-preset="mix">中西混排</button><button type="button" class="preset-btn" data-preset="ja">日文</button><button type="button" class="preset-btn" data-preset="ko">韩文</button><button type="button" class="preset-btn" data-preset="glyph">字形测试</button></div>
+          </div>
+        </div>
+        <div class="specimen-controls">
+          <label class="control">
+            <span>字号</span>
+            <input type="range" id="font-size" min="14" max="88" value="28">
+            <output id="font-size-out">28px</output>
+          </label>
+          <label class="control">
+            <span>行高</span>
+            <input type="range" id="line-height" min="100" max="210" value="145">
+            <output id="line-height-out">1.45</output>
+          </label>
+          <label class="control">
+            <span>字间距</span>
+            <input type="range" id="letter-spacing" min="-2" max="20" step="0.5" value="0">
+            <output id="letter-spacing-out">0px</output>
+          </label>
+          <label class="switch"><input type="checkbox" id="only-complete"><span>只看不缺字</span></label>
+          <label class="switch"><input type="checkbox" id="dark-canvas"><span>深色画布</span></label>
+          <span id="coverage-summary" class="coverage-summary" aria-live="polite"></span>
+        </div>
+      </section>
+
+      <div class="list-meta">
+        <span id="result-count">共 0 款字体</span>
+        <span class="muted">点击任意字体查看详情 · 点击星标收藏 · 点击「比」加入对比</span>
+      </div>
+
+      <div id="font-list" class="font-list" role="list"></div>
+      <div id="empty-state" class="empty-state">
+        <div class="empty-glyph" aria-hidden="true">字</div>
+        <h2 id="empty-title">还没有字体</h2>
+        <p id="empty-desc">读取本机字库，或拖入 TTF / OTF 文件开始试字。</p>
+        <div class="empty-actions">
+          <button type="button" id="btn-empty-local" class="btn btn-primary">读取本机字体</button>
+          <button type="button" id="btn-empty-file" class="btn">打开字体文件</button>
+        </div>
+      </div>
+    </main>
+
+    <aside id="inspector" class="inspector" aria-label="字体详情">
+      <div class="inspector-head">
+        <div>
+          <div class="inspector-kicker">字体详情</div>
+          <h2 id="insp-title">未选择字体</h2>
+          <div id="insp-sub" class="muted">点击任意字体查看详情</div>
+        </div>
+        <button type="button" id="insp-close" class="btn btn-icon" aria-label="取消选择" hidden>✕</button>
+      </div>
+      <nav id="insp-tabs" class="insp-tabs" role="tablist" aria-label="字体详情分类" hidden>
+        <button type="button" role="tab" data-insp-tab="overview" aria-selected="true">基本信息</button>
+        <button type="button" role="tab" data-insp-tab="posters" aria-selected="false">样张</button>
+        <button type="button" role="tab" data-insp-tab="charsets" aria-selected="false">字符集</button>
+        <button type="button" role="tab" data-insp-tab="opentype" aria-selected="false">OpenType</button>
+        <button type="button" role="tab" data-insp-tab="info" aria-selected="false">信息</button>
+      </nav>
+      <div id="insp-body" class="inspector-body" role="tabpanel" hidden></div>
+      <div id="insp-empty" class="insp-empty">
+        <div class="insp-empty-glyph" aria-hidden="true">字</div>
+        <h3>选择一个字体</h3>
+        <p>点击列表中的任意字体，查看设计海报、场景样张、字符集与 OpenType 特性。</p>
+        <p class="muted">所有解析均在本机完成，字体文件不会上传。</p>
+      </div>
+    </aside>
+  </div>
+  </div>
+
+  <div id="compare-modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="字体对比">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="inspector-kicker">并排比较</div>
+          <h2>字体对比 <span id="compare-sub" class="muted"></span></h2>
+        </div>
+        <button type="button" id="compare-close" class="btn btn-icon" aria-label="关闭对比">✕</button>
+      </div>
+      <div class="compare-controls">
+        <div class="segmented" role="group" aria-label="对比模式">
+          <button type="button" data-cmode="side" class="active">并排</button>
+          <button type="button" data-cmode="rows">逐行</button>
+          <button type="button" data-cmode="overlay">叠加</button>
+        </div>
+        <label class="control"><span>字号</span><input type="range" id="compare-size" min="14" max="88" value="36"><output id="compare-size-out">36px</output></label>
+        <label class="control"><span>行高</span><input type="range" id="compare-lh" min="70" max="200" value="140"><output id="compare-lh-out">1.40</output></label>
+        <label class="control"><span>字间距</span><input type="range" id="compare-ls" min="-2" max="20" step="0.5" value="0"><output id="compare-ls-out">0px</output></label>
+        <label class="switch"><input type="checkbox" id="compare-dark"><span>深色底</span></label>
+        <button type="button" id="compare-clear" class="link-btn">清空</button>
+      </div>
+      <textarea id="compare-text" rows="2" aria-label="对比文案" spellcheck="false"></textarea>
+      <div id="compare-legend" class="compare-legend" hidden></div>
+      <div id="compare-stage" class="compare-stage"></div>
+      <p class="modal-tip">叠加模式下可拖动其中一款字体微调对齐；对比候选仅在本次会话中保留。</p>
+    </div>
+  </div>
+
+  <div id="specimen-modal" class="modal specimen-modal" hidden role="dialog" aria-modal="true" aria-label="样张大图预览">
+    <div class="modal-card specimen-modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="inspector-kicker">样张大图</div>
+          <h2 id="sp-modal-title"></h2>
+          <div id="sp-modal-sub" class="muted"></div>
+        </div>
+        <div class="sp-modal-actions">
+          <button type="button" id="sp-modal-prev" class="btn btn-icon" aria-label="上一张样张" title="上一张（←）">‹</button>
+          <button type="button" id="sp-modal-next" class="btn btn-icon" aria-label="下一张样张" title="下一张（→）">›</button>
+          <button type="button" id="sp-modal-close" class="btn btn-icon" aria-label="关闭样张预览">✕</button>
+        </div>
+      </div>
+      <div id="sp-modal-stage" class="sp-modal-stage"></div>
+      <div class="sp-modal-foot">
+        <label class="control"><span>缩放</span><input type="range" id="sp-modal-zoom" min="80" max="220" value="140"><output id="sp-modal-zoom-out">140%</output></label>
+        <span class="muted">← → 切换样张 · Esc 或点击空白处关闭</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="drop-overlay" class="drop-overlay" hidden>
+    <div class="drop-box">
+      <div class="drop-glyph">字</div>
+      <strong>松开即可打开字体文件</strong>
+      <span>支持 TTF / OTF / TTC，单个文件不超过 150 MB</span>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/main.js?v=1"></script>
+</body>
+</html>
